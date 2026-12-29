@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AGENTSTUDIO · PLAYGROUND</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+
+  <div class="cabinet">
+    <header class="topbar">
+      <div class="brand">
+        <canvas class="sprite logo" data-logo width="16" height="16" aria-hidden="true"></canvas>
+        <div class="brand-text">
+          <h1>Agent&nbsp;Studio</h1>
+          <p class="sub">Playground</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="led-wrap">
+          <span class="led" id="statusLed" aria-hidden="true"></span>
+          <span class="led-label" id="statusText">ready</span>
+        </div>
+        <span class="cart" aria-hidden="true">CART-01</span>
+      </div>
+    </header>
+
+    <main class="deck">
+      <section class="panel roster" aria-label="Agent 列表">
+        <h2 class="panel-title">Roster</h2>
+        <ul class="roster-list" id="rosterList" role="listbox" aria-label="选择 Agent"></ul>
+        <p class="hint">选一个 Agent，然后在右侧输入。</p>
+      </section>
+
+      <section class="panel console" aria-label="控制台">
+        <div class="console-head">
+          <h2 class="panel-title">Console</h2>
+          <div class="console-actions">
+            <button class="btn btn-quiet" id="clearBtn" type="button">Clear</button>
+            <button class="btn" id="runBtn" type="button">Run</button>
+          </div>
+        </div>
+
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="对话记录"></div>
+
+        <form class="input-row" id="inputForm" autocomplete="off">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <input id="promptInput" type="text" placeholder="问点什么…" aria-label="输入提示" maxlength="200" spellcheck="false">
+          <button class="btn btn-send" type="submit">Send</button>
+        </form>
+      </section>
+
+      <section class="panel telemetry" aria-label="遥测">
+        <h2 class="panel-title">Telemetry</h2>
+
+        <div class="gauge">
+          <div class="gauge-head">
+            <span class="gauge-label">Active</span>
+            <span class="gauge-value" id="activeAgent">—</span>
+          </div>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-head">
+            <span class="gauge-label">Tokens</span>
+            <span class="gauge-value" id="tokenCount">0</span>
+          </div>
+          <div class="bar"><span class="bar-fill" id="tokenBar" style="width:0%"></span></div>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-head">
+            <span class="gauge-label">Latency</span>
+            <span class="gauge-value" id="latency">0 ms</span>
+          </div>
+          <div class="bar"><span class="bar-fill bar-cyan" id="latencyBar" style="width:0%"></span></div>
+        </div>
+
+        <div class="gauge">
+          <label class="gauge-head" for="temp">
+            <span class="gauge-label">Temperature</span>
+            <span class="gauge-value" id="tempValue">0.7</span>
+          </label>
+          <input type="range" id="temp" min="0" max="1" step="0.1" value="0.7" aria-label="温度">
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-head">
+            <span class="gauge-label">Model</span>
+            <span class="gauge-value" id="modelName">pixel-7b</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="dot" id="footerDot" aria-hidden="true"></span>
+        <span id="statusMsg">Ready</span>
+      </div>
+      <div class="status-center" aria-hidden="true">↑↓ pick · ↵ run · esc clear</div>
+      <div class="status-right">v0.1 · local</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
