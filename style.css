@@ -1,0 +1,604 @@
+:root {
+  --ink: #0d0a18;
+  --screen: #171126;
+  --panel: #1d1630;
+  --panel-hi: #271d40;
+  --edge: #3b2c60;
+  --edge-hi: #56437f;
+  --text: #efe6ff;
+  --muted: #9d8fc4;
+  --phosphor: #ffd24d;
+  --phosphor-bright: #ffe08a;
+  --cyan: #53e7ff;
+  --pink: #ff5f9e;
+  --green: #57ff7a;
+  --danger: #ff6b6b;
+  --font-mono: "Courier New", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-mono);
+  color: var(--text);
+  background:
+    radial-gradient(1100px 700px at 50% -10%, rgba(83, 231, 255, 0.07), transparent 60%),
+    radial-gradient(900px 650px at 110% 115%, rgba(255, 95, 158, 0.07), transparent 55%),
+    var(--ink);
+  min-height: 100vh;
+  padding: 22px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* CRT 扫描线 */
+.crt {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
+
+.cabinet {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--screen);
+  border: 3px solid var(--edge);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 0 0 7px var(--edge-hi),
+    inset 0 0 70px rgba(0, 0, 0, 0.5),
+    0 26px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 3px solid var(--edge);
+  background: linear-gradient(var(--panel), var(--panel-hi));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.sprite.logo {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: var(--phosphor);
+  text-shadow: 2px 2px 0 var(--ink), 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.brand-text .sub {
+  margin: 3px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.led-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.led {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--edge), 0 0 8px var(--green);
+}
+
+.led.busy {
+  background: var(--phosphor);
+  box-shadow: 0 0 0 2px var(--edge), 0 0 8px var(--phosphor);
+  animation: blink 0.5s steps(2) infinite;
+}
+
+.led-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cart {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border: 2px solid var(--edge);
+  padding: 3px 8px;
+  background: var(--panel);
+}
+
+/* ---------- 主体三栏 ---------- */
+.deck {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 260px;
+}
+
+.panel {
+  padding: 16px;
+  min-width: 0;
+}
+
+.roster {
+  border-right: 3px solid var(--edge);
+}
+
+.telemetry {
+  border-left: 3px solid var(--edge);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.panel-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--phosphor);
+  box-shadow: 0 0 0 2px var(--edge);
+  flex: none;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Roster ---------- */
+.roster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--panel);
+}
+
+.agent:hover {
+  background: var(--panel-hi);
+}
+
+.agent:focus-visible {
+  outline: 2px dashed var(--phosphor);
+  outline-offset: 2px;
+}
+
+.agent.active {
+  border-color: var(--phosphor);
+  background: var(--panel-hi);
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 77, 0.25);
+}
+
+.agent .sprite {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+.agent-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.agent-name {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.agent-role {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.agent-status {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--muted);
+}
+
+.agent.active .agent-status {
+  background: var(--phosphor);
+  box-shadow: 0 0 8px var(--phosphor);
+}
+
+/* ---------- Console ---------- */
+.console {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+}
+
+.console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.console-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--ink);
+  border: 2px solid var(--edge);
+  padding: 12px 14px;
+  min-height: 300px;
+  max-height: 420px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 56px 48px minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.entry .time {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.entry .tag {
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+.entry .text {
+  color: var(--text);
+  word-break: break-word;
+}
+
+.entry.user .tag {
+  color: var(--phosphor);
+}
+
+.entry.sys .tag {
+  color: var(--muted);
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 13px;
+  background: var(--phosphor);
+  vertical-align: -2px;
+  animation: blink 1s steps(2) infinite;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.prompt {
+  color: var(--phosphor);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--ink);
+  border: 2px solid var(--edge);
+  padding: 8px 10px;
+  caret-color: var(--phosphor);
+}
+
+.input-row input::placeholder {
+  color: var(--muted);
+}
+
+.input-row input:focus-visible {
+  outline: 2px dashed var(--phosphor);
+  outline-offset: 2px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--phosphor);
+  border: 0;
+  padding: 7px 14px;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--edge),
+    inset -3px -3px 0 0 rgba(0, 0, 0, 0.28),
+    inset 3px 3px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn:hover {
+  background: var(--phosphor-bright);
+}
+
+.btn:active {
+  box-shadow:
+    0 0 0 2px var(--edge),
+    inset 3px 3px 0 0 rgba(0, 0, 0, 0.28),
+    inset -3px -3px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-quiet {
+  color: var(--text);
+  background: var(--panel);
+  box-shadow:
+    0 0 0 2px var(--edge),
+    inset -3px -3px 0 0 rgba(0, 0, 0, 0.3),
+    inset 3px 3px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.btn-quiet:hover {
+  background: var(--panel-hi);
+}
+
+.btn:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Telemetry ---------- */
+.gauge {
+  margin-bottom: 18px;
+}
+
+.gauge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.gauge-label {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gauge-value {
+  color: var(--text);
+}
+
+.bar {
+  height: 12px;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--phosphor);
+  transition: width 0.3s steps(8);
+}
+
+.bar-fill.bar-cyan {
+  background: var(--cyan);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--phosphor);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--phosphor);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px dashed var(--phosphor);
+  outline-offset: 2px;
+}
+
+/* ---------- 状态栏 ---------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 18px;
+  border-top: 3px solid var(--edge);
+  background: linear-gradient(var(--panel), var(--panel-hi));
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.status-left,
+.status-center,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+}
+
+.status-center {
+  color: var(--muted);
+}
+
+.status-right {
+  color: var(--muted);
+}
+
+/* ---------- 动效 ---------- */
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 940px) {
+  .deck {
+    grid-template-columns: 1fr;
+  }
+
+  .roster {
+    border-right: 0;
+    border-bottom: 3px solid var(--edge);
+  }
+
+  .telemetry {
+    border-left: 0;
+    border-top: 3px solid var(--edge);
+  }
+
+  .roster-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .agent {
+    flex: 0 0 auto;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 10px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entry {
+    grid-template-columns: 48px 40px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .status-center {
+    display: none;
+  }
+}
